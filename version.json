@@ -1,1 +1,7 @@
-{"checksum":null,"minNativeVersion":"1.0.0","notes":"প্রথম ভার্সন — এখনো কোনো OTA আপডেট নেই। নতুন আপডেট বের হলে এই ফাইলটা release-ota workflow বদলে দেবে।","url":null,"version":"1.0.0"}
+{
+  "version": "1.0.2",
+  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.0.2/rongin-motion-web-1.0.2.zip",
+  "checksum": "sha256:af3db0327bf2efcfde6ee55fa090f9a0b63f94572770936f42ab18d645ddf79b",
+  "notes": "FreeModel provider যোগ — fm_ key দিয়ে ব্যবহার করা যাবে",
+  "minNativeVersion": "1.0.0"
+}
