@@ -1,1 +1,11 @@
-{"appId":"com.ronginmotion.app","appName":"রঙিন মোশন","plugins":{"CapacitorUpdater":{"autoUpdate":false}},"webDir":"www"}
+{
+  "appId": "com.ronginmotion.app",
+  "appName": "রঙিন মোশন",
+  "plugins": {
+    "CapacitorUpdater": {
+      "autoUpdate": false
+    }
+  },
+  "webDir": "www",
+  "backgroundColor": "#050c33"
+}
