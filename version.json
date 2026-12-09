@@ -1,7 +1,7 @@
 {
-  "version": "1.2.4",
-  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.2.4/rongin-motion-web-1.2.4.zip",
-  "checksum": "330d11c4335f906005f4b9c4d5bcb7c2e7aaab5222137b6091c7914b2250b7db",
-  "notes": "বয়স, প্রাণী, নামাজ, পোশাক-দাড়ি, ভাগ ১, ভাগ ২ — ৩৪টা নতুন চরিত্র অপশন",
+  "version": "1.2.5",
+  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.2.5/rongin-motion-web-1.2.5.zip",
+  "checksum": "63a8e748c56ff7c7f777b33195021a58642d491d2e04f67d94545d65aefe3c2c",
+  "notes": "টেস্টে যা নতুন ছিল সব — নতুন নড়াচড়া, প্রাণী, চুল-মুখ, হাতের জিনিস, পোশাক, পটভূমি, চরিত্রের মান, জায়নামাজ, সাউন্ড-লাইট, উল্কা, গ্লাস-ধোঁয়া ফিক্স, নামাজের ছোট ফিক্স",
   "minNativeVersion": "1.0.0"
 }
