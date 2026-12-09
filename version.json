@@ -1,7 +1,7 @@
 {
-  "version": "1.2.1",
-  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.2.1/rongin-motion-web-1.2.1.zip",
-  "checksum": "0c51797bf16ff56cdcc629a5be0a8620df1c91daf5fe96e9de22583aab790cd0",
-  "notes": "OTA checksum ফিক্স — 1.2.0-র মতোই, শুধু আপডেট আসার সমস্যা ঠিক করা",
+  "version": "1.2.2",
+  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.2.2/rongin-motion-web-1.2.2.zip",
+  "checksum": "6dc7e59fb74ef1e53baee04c3eacfcc608cd96160f77fd071637e50ffd070094",
+  "notes": "ক্যাপশন ছন্দ ফিক্স (capTimes) + লাইসেন্স স্ক্রিনের UX — অ্যাডমিন/ইউজার টগল সরানো, যাচাইয়ের সময় বোতামে '⏳ যাচাই হচ্ছে…'",
   "minNativeVersion": "1.0.0"
 }
