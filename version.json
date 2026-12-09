@@ -1,7 +1,7 @@
 {
-  "version": "1.2.5",
-  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.2.5/rongin-motion-web-1.2.5.zip",
-  "checksum": "63a8e748c56ff7c7f777b33195021a58642d491d2e04f67d94545d65aefe3c2c",
-  "notes": "টেস্টে যা নতুন ছিল সব — নতুন নড়াচড়া, প্রাণী, চুল-মুখ, হাতের জিনিস, পোশাক, পটভূমি, চরিত্রের মান, জায়নামাজ, সাউন্ড-লাইট, উল্কা, গ্লাস-ধোঁয়া ফিক্স, নামাজের ছোট ফিক্স",
+  "version": "1.2.6",
+  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.2.6/rongin-motion-web-1.2.6.zip",
+  "checksum": "cd5e0a04ac2b6de27b69324c2980608ad45a302e127f76581a92e54fa180982e",
+  "notes": "পায়ের ফিক্স (হাঁটা/দৌড়/প্রাণী পা মাটিতে), দাঁড়িয়ে হাসি, রাতের নরম সুর + মুড সিস্টেম (৩১ মুড), ঘুমের আসল সাউন্ড (শুধু ঘুমে), ঝিঁঝি মুছে দেওয়া, SFX ঠিক সময়ে",
   "minNativeVersion": "1.0.0"
 }
