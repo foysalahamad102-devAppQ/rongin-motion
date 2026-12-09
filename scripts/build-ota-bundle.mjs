@@ -61,7 +61,7 @@ await new Promise((resolvePromise, rejectPromise) => {
 
 // ৩) sha256 + version.json
 const zipBuf = readFileSync(zipPath);
-const checksum = 'sha256:' + createHash('sha256').update(zipBuf).digest('hex');
+const checksum =  createHash('sha256').update(zipBuf).digest('hex');
 const versionJson = {
   version,
   url: zipUrl,
