@@ -1,7 +1,7 @@
 {
-  "version": "1.2.3",
-  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.2.3/rongin-motion-web-1.2.3.zip",
-  "checksum": "094812eb519d43a9dc359b2621cca303a8cc891c166064429246326f98296b29",
-  "notes": "2D কার্টুন চরিত্র (মানুষ/বিড়াল/কুকুর) + Edit-এ হাঁটা চরিত্র ধরা/টানা ঠিক করা",
+  "version": "1.2.4",
+  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.2.4/rongin-motion-web-1.2.4.zip",
+  "checksum": "330d11c4335f906005f4b9c4d5bcb7c2e7aaab5222137b6091c7914b2250b7db",
+  "notes": "বয়স, প্রাণী, নামাজ, পোশাক-দাড়ি, ভাগ ১, ভাগ ২ — ৩৪টা নতুন চরিত্র অপশন",
   "minNativeVersion": "1.0.0"
 }
