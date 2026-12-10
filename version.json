@@ -1,7 +1,7 @@
 {
-  "version": "1.2.6",
-  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.2.6/rongin-motion-web-1.2.6.zip",
-  "checksum": "cd5e0a04ac2b6de27b69324c2980608ad45a302e127f76581a92e54fa180982e",
-  "notes": "পায়ের ফিক্স (হাঁটা/দৌড়/প্রাণী পা মাটিতে), দাঁড়িয়ে হাসি, রাতের নরম সুর + মুড সিস্টেম (৩১ মুড), ঘুমের আসল সাউন্ড (শুধু ঘুমে), ঝিঁঝি মুছে দেওয়া, SFX ঠিক সময়ে",
+  "version": "1.2.7",
+  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.2.7/rongin-motion-web-1.2.7.zip",
+  "checksum": "40c339c474b0646f1574ffe0502f0bf333f0a759be12103a28e187ffb3cf4048",
+  "notes": "মুখের নড়াচড়া কথার সঙ্গে মেলে, লেখার রং ব্যাকগ্রাউন্ড অনুযায়ী ঠিক হয়, Voice কার্ডের ওপরে Look-এর সারি + Auto, নামাজ/অযুর চরিত্রে দৃষ্টি, ভুরু, চুল, গোঁফ, শাহাদাত আঙুল",
   "minNativeVersion": "1.0.0"
 }
