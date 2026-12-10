@@ -1,7 +1,7 @@
 {
-  "version": "1.2.8",
-  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.2.8/rongin-motion-web-1.2.8.zip",
-  "checksum": "a5b159bd54e7ccb40c14f2d62d426a46fef278dcbc2dc171260b3a5fdadf2164",
-  "notes": "ময়মনসিংহের ম্যাপ ও রাস্তা (জেলা/উপজেলা, সাইনবোর্ড, স্কুল, গাড়ি, মানুষ), জামাতে সারি (৪ জন + ইমাম), চরিত্রের পা মাটির লাইনে থাকে (ভাসে না, ডোবে না)",
+  "version": "1.2.9",
+  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.2.9/rongin-motion-web-1.2.9.zip",
+  "checksum": "d219c59fb71d4fb114959e554f7394d6f7340f3ea0d4977acf4284ca3b8dd6eb",
+  "notes": "",
   "minNativeVersion": "1.0.0"
 }
