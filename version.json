@@ -1,7 +1,7 @@
 {
-  "version": "1.3.2",
-  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.3.2/rongin-motion-web-1.3.2.zip",
-  "checksum": "d8ebfd099d8dec013e39c8a37cabd71e32a29f8eb46a680da6149c7c1418b741",
-  "notes": "ক্যাপশন-সিঙ্ক ফিক্স: ক্যাপশনের শব্দ এখন আসল ভয়েসের গতির সাথে মেলে।",
+  "version": "1.3.3",
+  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.3.3/rongin-motion-web-1.3.3.zip",
+  "checksum": "7dd3134c0afc4288ae64f47cea3dd896cb4f9ae9a25d9b67e90ecb41e7701c44",
+  "notes": "সাউন্ড ফিক্স: রাতের মুড অনুযায়ী সুর, ভলিউমের ভারসাম্য, নামাজ/অযুর আওয়াজ।",
   "minNativeVersion": "1.0.0"
 }
