@@ -1,7 +1,7 @@
 {
-  "version": "1.3.0",
-  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.3.0/rongin-motion-web-1.3.0.zip",
-  "checksum": "044fd26527e7da140d80079df24b4bb7d960af7150a05d51fcd8b041348ab698",
-  "notes": "ভয়েস-প্রোফাইল: প্রতিটা চরিত্রের নিজের কণ্ঠ — Cartesia কপিতে নাম + কণ্ঠের বৈশিষ্ট্য; আবেগ: লাইনের মেজাজ অনুযায়ী কণ্ঠ বদলায় (রাগী/খুশি/মন খারাপ); কার্টুনে চরিত্রের কণ্ঠ, মোশন/অ্যাডে ঘোষকের কণ্ঠ।",
+  "version": "1.3.1",
+  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.3.1/rongin-motion-web-1.3.1.zip",
+  "checksum": "6997834b87501d46d31333b4d37cacd7aa40d2b2563024351c26e623cb540cd4",
+  "notes": "দ্রুত এক্সপোর্ট: WebCodecs-এ ফ্রেম ধরে MP4, না পারলে আগের পদ্ধতি; এক্সপোর্ট শেষে কারণ দেখায়। গ্যালারি-সেভ: 'Rongin Motion' অ্যালবামে সরাসরি সেভ (নতুন APK লাগবে)। প্রোভাইডার: স্ট্রিমিং, ৪ মিনিটের সীমা, বাতিল বোতাম, অগ্রগতি দেখায়।",
   "minNativeVersion": "1.0.0"
 }
