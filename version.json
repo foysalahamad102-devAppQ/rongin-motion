@@ -1,7 +1,7 @@
 {
-  "version": "1.2.7",
-  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.2.7/rongin-motion-web-1.2.7.zip",
-  "checksum": "40c339c474b0646f1574ffe0502f0bf333f0a759be12103a28e187ffb3cf4048",
-  "notes": "মুখের নড়াচড়া কথার সঙ্গে মেলে, লেখার রং ব্যাকগ্রাউন্ড অনুযায়ী ঠিক হয়, Voice কার্ডের ওপরে Look-এর সারি + Auto, নামাজ/অযুর চরিত্রে দৃষ্টি, ভুরু, চুল, গোঁফ, শাহাদাত আঙুল",
+  "version": "1.2.8",
+  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.2.8/rongin-motion-web-1.2.8.zip",
+  "checksum": "a5b159bd54e7ccb40c14f2d62d426a46fef278dcbc2dc171260b3a5fdadf2164",
+  "notes": "ময়মনসিংহের ম্যাপ ও রাস্তা (জেলা/উপজেলা, সাইনবোর্ড, স্কুল, গাড়ি, মানুষ), জামাতে সারি (৪ জন + ইমাম), চরিত্রের পা মাটির লাইনে থাকে (ভাসে না, ডোবে না)",
   "minNativeVersion": "1.0.0"
 }
