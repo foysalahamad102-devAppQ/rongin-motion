@@ -1,7 +1,7 @@
 {
-  "version": "1.5.5",
-  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.5.5/rongin-motion-web-1.5.5.zip",
-  "checksum": "143d56c20cb9f9aa1d8ddd4e55a3ab291e7cbee3282ec2ff5d7739361ef343c6",
-  "notes": "v1.5.5: বিল্ট-ইন ভয়েস, ক্যাপশন-ভয়েস মিল, গতি ঠিক, ফ্রি ফিচার",
+  "version": "1.5.6",
+  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.5.6/rongin-motion-web-1.5.6.zip",
+  "checksum": "a0e90324fb75a4b1e2225a98de15f1c6b0a6bdacd95e04d6da816eebd9e51b52",
+  "notes": "Rongin Motion v1.5.6 OTA update bundle.",
   "minNativeVersion": "1.0.0"
 }
