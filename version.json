@@ -1,7 +1,7 @@
 {
-  "version": "1.5.7",
-  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.5.7/rongin-motion-web-1.5.7.zip",
-  "checksum": "16d747fa28fee4d2fd1e0d6dc9cdebdc107e9b65c9a6dfeaf24dc9ce92f81752",
-  "notes": "Rongin Motion v1.5.7 OTA update bundle.",
+  "version": "1.5.8",
+  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.5.8/rongin-motion-web-1.5.8.zip",
+  "checksum": "55db804befc23b8b3c6ce4edb0dbc433201b9e9a58fc4ae02272a85cc1ade3de",
+  "notes": "v1.5.8: Bansos Gratis provider + Gemini Free built-in provider",
   "minNativeVersion": "1.0.0"
 }
