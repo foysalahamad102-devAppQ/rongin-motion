@@ -1,7 +1,7 @@
 {
-  "version": "1.5.9",
-  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.5.9/rongin-motion-web-1.5.9.zip",
-  "checksum": "0b2a86abfe787decd112ee279b9e0c296d4908dfdf6969a239b444e308892963",
-  "notes": "crowd/character/camera fix",
+  "version": "1.5.10",
+  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.5.10/rongin-motion-web-1.5.10.zip",
+  "checksum": "0a39d891e248bcb5a2e264422330b8462ed5f445b679f6e4bb2918b6ebf888a3",
+  "notes": "character walk/talk fix",
   "minNativeVersion": "1.0.0"
 }
