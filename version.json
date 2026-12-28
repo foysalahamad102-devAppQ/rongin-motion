@@ -1,7 +1,7 @@
 {
-  "version": "1.5.8",
-  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.5.8/rongin-motion-web-1.5.8.zip",
-  "checksum": "55db804befc23b8b3c6ce4edb0dbc433201b9e9a58fc4ae02272a85cc1ade3de",
-  "notes": "v1.5.8: Bansos Gratis provider + Gemini Free built-in provider",
+  "version": "1.5.9",
+  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.5.9/rongin-motion-web-1.5.9.zip",
+  "checksum": "0b2a86abfe787decd112ee279b9e0c296d4908dfdf6969a239b444e308892963",
+  "notes": "crowd/character/camera fix",
   "minNativeVersion": "1.0.0"
 }
