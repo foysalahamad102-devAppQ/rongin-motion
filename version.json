@@ -1,7 +1,7 @@
 {
-  "version": "1.5.11",
-  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.5.11/rongin-motion-web-1.5.11.zip",
-  "checksum": "e07e79d6bb0ede96b44b7a42e6b2e964f8d74b0a46990c2c4468683257e2736f",
-  "notes": "character shading improvement",
+  "version": "1.5.12",
+  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.5.12/rongin-motion-web-1.5.12.zip",
+  "checksum": "f4319a4dc7b7bf5a9d8e667f1582f4a5cdaa9f7c5cf48e9a086bbfbc5f64ce53",
+  "notes": "licence page top scroll fix",
   "minNativeVersion": "1.0.0"
 }
