@@ -1094,7 +1094,174 @@ function mouthAct(e,q,lt,dur){
  const amp=A*(.55+.45*Math.sin(Math.PI*f));
  return{mo:A>0?.25+.75*amp:0,vz,on:true}}
 var RM_NOSTOMP=true; // [পা-দাপানো বন্ধ] true = stomp-এ পা/শরীর স্থির, থাপ শব্দ নেই; false দিলে আগের মতো
+/* ===== নতুন ৩১ চরিত্র (RM_CAST) ===== */
+(function(){
+// ব্যবহার: el.innerHTML = drawCharacter(CHARACTERS.dadu);
+// সবার তালিকা: Object.entries(CHARACTERS)
+const CHARACTERS = {
+  torun: { name:'তরুণ', style:'spiky', skin:'#C98A60', hair:'#1A1210', top:'#8A2430', trim:'#F2B632', bottom:'#2B2B35' },
+  chashmaDadu: { name:'চশমা দাদু', style:'short', skin:'#C58B66', hair:'#B9B6B0', top:'#9FB0BC', bottom:'#33405C', trim:'#F2B632', glasses:true },
+  mehediDadu: { name:'মেহেদি দাড়ি', style:'cap', skin:'#B9784F', hair:'#E9E6E0', top:'#F7F5F0', bottom:'#33405C', trim:'#F2B632', beard:'#A9481C' },
+  daribhai: { name:'দাড়ি ভাই', style:'short', skin:'#B9784F', hair:'#1A1210', top:'#F1EBDD', bottom:'#33405C', trim:'#F2B632', beard:true },
+  dadi: { name:'সাদা শাড়ি দাদি', style:'bun', skin:'#D29A75', hair:'#E9E6E0', top:'#F7F7F5', bottom:'#F7F7F5', trim:'#F2B632', woman:true, sash:'#5B9BD5' },
+  jubok: { name:'নীল পাঞ্জাবি', style:'short', skin:'#B9784F', hair:'#1A1210', top:'#3F5878', bottom:'#33405C', trim:'#F2B632', beard:'#5A4438' },
+  chacha: { name:'চাচা', style:'short', skin:'#B9784F', hair:'#6E6C6A', top:'#B9BDC2', bottom:'#33405C', trim:'#F2B632', mous:'#4A4644' },
+  matbor: { name:'মাতবর', style:'short', skin:'#8F5636', hair:'#1A1210', top:'#7A4A28', bottom:'#33405C', trim:'#F2B632', mous:'#1A1210', beard:'#6A4634', necklace:'#EDEDED' },
+  taak: { name:'টাক চাচা', style:'bald', skin:'#D29A75', hair:'#2A201C', top:'#FBF9F4', bottom:'#33405C', trim:'#F2B632' },
+  hujur: { name:'হুজুর', style:'cap', skin:'#C58B66', hair:'#B9B6B0', top:'#86572F', bottom:'#33405C', trim:'#F2B632', beard:true, glasses:true },
+  kishori: { name:'কিশোরী', style:'long', skin:'#D9A079', hair:'#1A1210', top:'#17807A', bottom:'#17807A', trim:'#F2B632', woman:true, band:'#F27BA5', sash:'#F08A2C' },
+  chele: { name:'লাল শার্ট', style:'short', skin:'#C98A60', hair:'#1A1210', top:'#9B2523', trim:'#F2B632', bottom:'#27344F' },
+  dadu: { name:'দাদু', style:'cap', skin:'#C58B66', hair:'#E9E6E0', top:'#F7F5F0', bottom:'#33405C', trim:'#F2B632', beard:true, glasses:true, lungi:'#2F5F86' },
+  lalShari: { name:'লাল শাড়ি', style:'veil', skin:'#C98A60', hair:'#1A1210', top:'#A8131C', bottom:'#A8131C', trim:'#F2B632', woman:true, veil:'#B9141D', dots:'#F2B632', sash:'#F2B632' },
+  neelShari: { name:'নীল শাড়ি', style:'veil', skin:'#E3B08A', hair:'#1A1210', top:'#86B2E0', bottom:'#86B2E0', trim:'#F2B632', woman:true, veil:'#6E98D0', dots:'#FFFFFF', sash:'#8E2C62' },
+  bou: { name:'বউ', style:'veil', skin:'#9C603F', hair:'#1A1210', top:'#C8141F', bottom:'#C8141F', trim:'#F2B632', woman:true, veil:'#C8141F', dots:'#F2B632', necklace:'#F2B632' },
+  bhai: { name:'নীল শার্ট', style:'short', skin:'#D29A75', hair:'#1A1210', top:'#245C9E', trim:'#F2B632', beard:'#1A1210', bottom:'#1F2C44' },
+  beguniShari: { name:'বেগুনি শাড়ি', style:'veil', skin:'#E3B08A', hair:'#1A1210', top:'#6E248C', bottom:'#6E248C', trim:'#F2B632', woman:true, veil:'#64207F', dots:'#F2B632', sash:'#F2B632' },
+  bhabi: { name:'ভাবি', style:'long', skin:'#D9A079', hair:'#2A1812', top:'#7A3196', bottom:'#7A3196', trim:'#F2B632', woman:true, sash:'#F2B632' },
+  chashmaApu: { name:'চশমা আপু', style:'long', skin:'#E3B08A', hair:'#4A2A1A', top:'#BFE0EE', bottom:'#BFE0EE', trim:'#F2B632', woman:true, glasses:true },
+  nani: { name:'ছাই শাড়ি নানি', style:'veil', skin:'#BE845C', hair:'#C9C6C0', top:'#B9C0CA', bottom:'#B9C0CA', trim:'#F2B632', woman:true, veil:'#AAB2BE', sash:'#EEF0F4' },
+  apa: { name:'আপা', style:'hijab', skin:'#DCA57E', hair:'#1A1210', top:'#A31D2B', bottom:'#A31D2B', trim:'#F2B632', woman:true, veil:'#7C1D3A', dots:'#F2B632', sash:'#F2B632' },
+  beni: { name:'বেণি মেয়ে', style:'braids', skin:'#D29A75', hair:'#1A1210', top:'#2E7D63', bottom:'#2E7D63', trim:'#F2B632', woman:true, size:0.85 },
+  boyoshko: { name:'বেঞ্চের দাদু', style:'cap', skin:'#C58B66', hair:'#E9E6E0', top:'#F7F5F0', bottom:'#33405C', trim:'#F2B632', beard:true, lungi:'#3E6B55' },
+  clapMeye: { name:'ক্ল্যাপবোর্ড মেয়ে', style:'braids', skin:'#EBBB96', hair:'#1A1210', top:'#F2B820', bottom:'#F2B820', trim:'#F2B632', woman:true, prop:'clap', size:0.8 },
+  holudMeye: { name:'হলুদ জামা', style:'long', skin:'#E3B08A', hair:'#1A1210', top:'#F2B820', trim:'#F2B632', woman:true, bottom:'#B5161F', size:0.8 },
+  phoneChele: { name:'ফোন ছেলে', style:'short', skin:'#EBBB96', hair:'#1A1210', top:'#FBFBFB', trim:'#F2B632', prop:'phone', bottom:'#24365F', size:0.85 },
+  sister: { name:'সাদা-নীল শাড়ি', style:'hijab', skin:'#D29A75', hair:'#1A1210', top:'#F5F5F2', bottom:'#F5F5F2', woman:true, veil:'#F5F5F2', trim:'#2F5FA8', sash:'#2F5FA8' },
+  tupiChele: { name:'টুপি ছেলে', style:'cap', skin:'#B9784F', hair:'#1A1210', top:'#FBF9F4', trim:'#F2B632', bottom:'#F1EEE6', size:0.85 },
+  badamiNani: { name:'বাদামি শাড়ি', style:'veil', skin:'#C58B66', hair:'#B9B6B0', top:'#8A5A2E', bottom:'#8A5A2E', trim:'#F2B632', woman:true, veil:'#7F5128', glasses:true, sash:'#2E6B47' },
+  neelApa: { name:'নীল হিজাব', style:'hijab', skin:'#DCA57E', hair:'#1A1210', top:'#1F4E8C', bottom:'#1F4E8C', trim:'#F2B632', woman:true, veil:'#1F4E8C', glasses:true, sash:'#D9A732' },
+};
+
+function drawCharacter(c) {
+  const eye = x => `<ellipse cx="${x}" cy="82" rx="9" ry="6.5" fill="#fff"/>
+    <circle cx="${x}" cy="82" r="5" fill="#4A2A17"/><circle cx="${x+1.5}" cy="80" r="1.5" fill="#fff"/>
+    <path d="M${x-11} 70q11-6 22 0" stroke="#2A1810" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+
+  const arm = (side, x, d) => `<g class="arm-${side}" style="transform-origin:${x}px 140px">
+    <path d="${d}" stroke="${c.top}" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="100" cy="${side === 'l' ? 214 : 218}" r="9" fill="${c.skin}"/></g>`;
+
+  const veil = c.veil ? `<path d="M46 150Q36 26 100 26T154 150Q128 132 100 138T46 150Z" fill="${c.veil}" stroke="${c.trim}" stroke-width="3"/>` : '';
+
+  const hair = {
+    spiky: `<path d="M58 72L54 40l16 8 4-22 14 16 12-20 10 20 18-14v22l16-4-8 30Q128 50 100 54T58 72Z" fill="${c.hair}"/>`,
+    cap:   `<path d="M60 64Q62 30 100 30t40 34Q100 50 60 64Z" fill="#fff" stroke="#D8D4CC" stroke-width="2"/>`,
+    veil:  `<path d="M62 74Q70 46 100 48t38 26Q112 62 100 52 88 64 62 74Z" fill="${c.hair}"/><circle cx="100" cy="66" r="3" fill="#E4152B"/>`,
+    hijab: `<path d="M60 76Q64 44 100 44t40 32Q122 56 100 56T60 76Z" fill="${c.veil}"/>`
+  ,
+    short: `<path d="M58 80Q48 28 100 30t42 50Q132 52 100 52T58 80Z" fill="${c.hair}"/>`,
+    bald:  `<path d="M60 82q-4-28 10-40 0 18-4 40ZM140 82q4-28-10-40 0 18 4 40Z" fill="${c.hair}"/>`,
+    bun:   `<circle cx="100" cy="30" r="15" fill="${c.hair}"/><path d="M59 80Q58 32 100 34t41 46Q122 48 100 48T59 80Z" fill="${c.hair}"/>`,
+    long:  `<path d="M58 140Q40 30 100 30t42 110l-10-8V72Q112 68 100 46 88 68 68 72v60Z" fill="${c.hair}"/>`,
+    braids:`<path d="M59 78Q56 30 100 32t41 46Q116 66 100 44 84 66 59 78Z" fill="${c.hair}"/><path d="M62 82q-14 42-6 88M138 82q14 42 6 88" stroke="${c.hair}" stroke-width="11" stroke-linecap="round" stroke-dasharray="14 3" fill="none"/>`
+  }[c.style];
+
+  const extra = (c.band ? `<path d="M62 62Q100 26 138 62" stroke="${c.band}" stroke-width="7" fill="none"/>` : '')
+    + (c.mous ? `<path d="M82 104q9-10 18-3 9-7 18 3-18-3-36 0Z" fill="${c.mous}"/>` : '');
+  const body = (c.dots ? [...Array(30)].map((_, i) => `<circle cx="${76 + (i % 5) * 12}" cy="${190 + Math.floor(i / 5) * 24}" r="2" fill="${c.dots}"/>`).join('') : '')
+    + (c.sash ? `<path d="M68 140L134 260 130 340" stroke="${c.sash}" stroke-width="12" fill="none"/>` : '')
+    + (c.lungi ? `<path d="M64 240H136L140 345H60Z" fill="${c.lungi}"/><path d="M82 240v105M100 240v105M118 240v105M62 270h76M61 305h78" stroke="#ffffff70" stroke-width="2"/>` : '')
+    + (c.necklace ? `<path d="M80 134q20 46 40 0M84 134q16 30 32 0" stroke="${c.necklace}" stroke-width="4" fill="none"/>` : '');
+  const prop = c.prop === 'phone' ? `<rect x="80" y="172" width="40" height="66" rx="6" fill="#D92332" stroke="#222" stroke-width="4"/><path d="M94 194l17 11-17 11Z" fill="#fff"/>`
+    : c.prop === 'clap' ? `<rect x="68" y="190" width="64" height="44" rx="4" fill="#1B1B1F"/><path d="M68 188l62-18 3 11-62 18Z" fill="#fff" stroke="#1B1B1F" stroke-width="3" stroke-dasharray="9 8"/><path d="M93 201l20 11-20 11Z" fill="#F7C524"/>` : '';
+
+  const beard = c.beard ? `<path d="M62 92q2 52 38 54 36-2 38-54-14 18-38 14t-38-14" fill="${c.beard === true ? c.hair : c.beard}"/>` : '';
+
+  const glasses = c.glasses ? `<g fill="none" stroke="#3A2A20" stroke-width="2.5"><circle cx="83" cy="82" r="13"/><circle cx="117" cy="82" r="13"/><path d="M96 82h8"/></g>` : '';
+
+  const legs = c.woman
+    ? `<path d="M68 190L56 348H144L132 190Z" fill="${c.bottom}"/><path d="M58 336H142" stroke="${c.trim}" stroke-width="6"/>`
+    : `<path d="M70 200h28l-3 148H74ZM102 200h28l-4 148h-21Z" fill="${c.bottom}"/>`;
+
+  const z = c.size || 1;
+  return `<svg viewBox="0 0 200 370" width="100%" height="100%"><g transform="translate(${100 * (1 - z)} ${363 * (1 - z)}) scale(${z})">
+    ${legs}
+    <ellipse cx="82" cy="355" rx="17" ry="8" fill="#5A3420"/><ellipse cx="118" cy="355" rx="17" ry="8" fill="#5A3420"/>
+    <g class="head">${veil}</g>
+    <path d="M66 135Q100 118 134 135L138 ${c.woman ? 220 : 255}H62Z" fill="${c.top}"/>
+    <path d="M100 135v70" stroke="#00000030" stroke-width="2"/>
+    ${body}
+    ${arm('l', 70, 'M70 140L52 196 94 214')}
+    ${arm('r', 130, 'M130 140L148 196 106 218')}
+    ${prop}
+    <g class="head" style="transform-origin:100px 125px">
+      <path d="M90 108h20v22q-10 10-20 0Z" fill="${c.skin}"/>
+      <ellipse cx="100" cy="80" rx="40" ry="46" fill="${c.skin}"/>
+      ${beard}
+      <g class="eyes">${eye(83)}${eye(117)}</g>
+      <path d="M100 86q-5 12 2 12" stroke="#00000045" stroke-width="2.5" fill="none"/>
+      <path class="mouth" d="M88 108q12 10 24 0" stroke="#8E2F32" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      ${hair}${extra}${glasses}
+    </g>
+  </g></svg>`;
+}
+
+const cache={};
+function pose(c,p,wave,open){
+  let s=drawCharacter(c).replace('width="100%" height="100%"','xmlns="http://www.w3.org/2000/svg" width="400" height="740"');
+  const top=c.top,sk=c.skin,sw=p==null?0:Math.sin(p),shoe='#5A3420';
+  const legs=`<path d="M70 200h28l-3 148H74ZM102 200h28l-4 148h-21Z" fill="${c.bottom}"/>`;
+  if(p!=null){
+    if(!c.woman&&s.includes(legs)){
+      const leg=(d,x,fx,a)=>`<g transform="rotate(${a} ${x} 205)"><path d="${d}" fill="${c.bottom}"/><ellipse cx="${fx}" cy="355" rx="17" ry="8" fill="${shoe}"/></g>`;
+      s=s.replace(/<ellipse cx="(82|118)" cy="355"[^>]*\/>/g,'').replace(legs,leg('M70 200h28l-3 148H74Z',85,82,22*sw)+leg('M102 200h28l-4 148h-21Z',115,118,-22*sw));
+    }else s=s.replace(/<ellipse cx="(82|118)" cy="355"[^>]*\/>/g,(m,x)=>{const v=sw*(x==='82'?1:-1);return `<ellipse cx="${+x+22*v}" cy="${355-Math.max(0,v)*16}" rx="17" ry="8" fill="${shoe}"/>`});
+  }
+  if(p!=null||wave!=null){
+    const arm=(x,a)=>`<g transform="rotate(${a} ${x} 140)"><path d="M${x} 140V205" stroke="${top}" stroke-width="20" stroke-linecap="round"/><circle cx="${x}" cy="217" r="9" fill="${sk}"/></g>`;
+    const arms=wave==null?[arm(68,8+16*sw),arm(132,-8+16*sw)]:[arm(68,8),arm(132,-145+25*wave)];
+    let i=0;s=s.replace(/<g class="arm-[lr]"[\s\S]*?<\/g>/g,()=>arms[i++]);
+  }
+  if(open)s=s.replace(/<path class="mouth"[^>]*\/>/,'<ellipse cx="100" cy="111" rx="9" ry="7" fill="#6E1F24"/>');
+  return s;
+}
+function img(k,key,p,wave,open){
+  const id=k+key;
+  if(!cache[id]){const m=new Image();m.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(pose(CHARACTERS[k],p,wave,open));cache[id]=m}
+  return cache[id];
+}
+for(const k in CHARACTERS){img(k,'s0');img(k,'s1',null,null,true);for(let i=0;i<8;i++)img(k,'w'+i,i*Math.PI/4);for(let i=0;i<3;i++)img(k,'h'+i,null,i-1)}
+function pick(e){
+  if(e.cast&&CHARACTERS[e.cast])return e.cast;
+  const t=[e.gender,e.outfit,e.hairStyle,e.name].join(' ');
+  const f=!!e.hijab||/female|woman|girl|saree|sari|burqa|salwar|kameez|frock/i.test(t);
+  let list;
+  if(e.age==='child'||e.age==='teen')list=f?['holudMeye','clapMeye','beni','kishori']:['tupiChele','phoneChele','torun'];
+  else if(e.age==='old')list=f?['dadi','nani','badamiNani']:['dadu','chashmaDadu','boyoshko','mehediDadu'];
+  else if(f)list=e.hijab||e.outfit==='burqa'?['apa','neelApa','sister']:['bou','lalShari','neelShari','beguniShari','bhabi','chashmaApu'];
+  else if(e.cap==='topi')list=['hujur','mehediDadu'];
+  else if(e.beard)list=['daribhai','jubok','bhai','matbor'];
+  else list=['chele','chacha','torun','taak'];
+  let h=0;for(const ch of String(e.name||[e.shirt,e.pants,e.outfit,e.hair].join()))h=(h*31+ch.charCodeAt(0))>>>0;
+  return list[h%list.length];
+}
+window.rmNewChar=function(e,q,lt,u,W,H,dur){
+  if((e.kind||'human')!=='human'||!/^(|idle|walk|run|sneak|wave|talk|dance|jump)$/.test(e.action||''))return null;
+  const k=pick(e),s0=(e.size||(typeof cv!=='undefined'&&cv&&cv.width>cv.height?48:54))*u/90,s=s0*({child:.85,teen:.92,old:.96}[e.age]||1);
+  const mv=e.toX!=null||e.toY!=null,md=Math.max(.3,e.moveDur||2),mx=Math.min(1,Math.max(0,q/md)),mp=mv?mx:0;
+  const dx=e.toX!=null?(e.toX-(e.x??50))/100*W*mp:0,dy=e.toY!=null?(e.toY-(e.y??50))/100*H*mp:0;
+  const walking=(mv&&mx<1)||(!mv&&/^(walk|run|sneak)$/.test(e.action||''));
+  const talk=mouthAct(e,q,lt,dur);
+  let m;
+  if(walking)m=img(k,'w'+Math.floor(q*(e.action==='run'?22:13))%8);
+  else if(e.action==='wave')m=img(k,'h'+[0,1,2,1][Math.floor(q*9)%4]);
+  else m=img(k,talk.on&&talk.mo>.45?'s1':'s0');
+  c.shadowColor='transparent';c.translate(dx,dy+41*(s0-s));e._mv=[dx,dy+41*(s0-s)];
+  const z=107*s/333,hop=/^(dance|jump)$/.test(e.action||'')?Math.abs(Math.sin(q*6))*8*s:0;
+  c.save();if(e.flip??(e.toX!=null&&e.toX<(e.x??50)))c.scale(-1,1);
+  if(m.complete&&m.naturalWidth)c.drawImage(m,-100*z,41*s-363*z-hop,200*z,370*z);
+  c.restore();
+  if(e.say&&q>(e.sayDelay??.4)){
+    const fs=4.6*u;c.save();c.font=`700 ${fs}px ${FONT}`;c.textAlign='center';c.textBaseline='middle';
+    const lines=[];let line='';for(const w of String(e.say).split(/\s+/)){const t=line?line+' '+w:w;if(line&&c.measureText(t).width>W*.6){lines.push(line);line=w}else line=t}lines.push(line);
+    const bw=Math.max(...lines.map(l=>c.measureText(l).width))+fs,bh=lines.length*fs*1.3+fs*.5,y=-72*s-bh;
+    c.fillStyle='#fff';c.fillRect(-bw/2,y,bw,bh);c.fillStyle='#222';lines.forEach((l,i)=>c.fillText(l,0,y+fs*.9+i*fs*1.3));c.restore();
+  }
+  return[38*s,103*s];
+};
+})();
 function drawChar(e,q,lt,u,W,H,dur,dl){
+  { const nb=window.rmNewChar&&window.rmNewChar(e,q,lt,u,W,H,dur); if(nb)return nb; } // নতুন চরিত্র
  if(/^(rooster|duck|crow|rabbit|fish|monkey|elephant|tiger|lion|horse|mouse|butterfly)$/.test(e.kind||''))return drawAnimal2(e,q,lt,u,W,H,dur,dl); // [নতুন-প্রাণী২] আরও ১২ প্রাণী
  if(/^(cow|goat|hen|bird)$/.test(e.kind||''))return drawAnimal(e,q,lt,u,W,H,dur,dl); // প্রাণী
  // if(/^(qiyam|ruku|sajda|tashahhud|namaz)$/.test(e.action||'')&&(e.kind||'human')==='human')return drawPrayer(e,q,lt,u,W,H,dur,dl); // নামাজের ভঙ্গি // পুরোনো
@@ -1443,14 +1610,18 @@ const k=/^(mosque|village|classroom|kitchen|field|city|night|rain|dining|hangout
 //   for(let j=0;j<8;j++)ci(['#ff6b9d','#ffd24a','#fff'][j%3],W*(.06+j*.125),gy+H*(.04+(j%2)*.035),W*.011)} // পুরোনো
   for(let j=0;j<8;j++)ci(['#ff6b9d','#ffd24a','#fff'][j%3],W*(.06+j*.125),gy+H*(.04+(j%2)*.035),W*.011);crowd()}
  else if(k==='village'){
-  sky('#9bdcff','#eaf8ff');ci('#ffd24a',W*.15,H*.11,W*.06);cloud(drift(.02,W*.5),H*.12,W*.05,'#fff',.95);
-  ci('#79c067',W*.85,gy+H*.1,H*.2);gnd('#6fb552');fl('#d9b98a',0,gy+H*.06,W,H*.035);
-  const hx=W*.62,hw=W*.34;fl('#8b5a2b',hx+W*.075,gy-H*.32,W*.03,H*.075);
-  fl('#e8c99a',hx-hw/2,gy-H*.17,hw,H*.17,W*.008);tri('#b5651d',hx-hw/2-W*.03,gy-H*.17,hx,gy-H*.3,hx+hw/2+W*.03,gy-H*.17);
-  fl('#6b3e1e',hx-W*.03,gy-H*.1,W*.06,H*.1);fl('#bfe3f5',hx+W*.07,gy-H*.13,W*.05,H*.05);fl('#bfe3f5',hx-W*.12,gy-H*.13,W*.05,H*.05);
-  for(let j=0;j<4;j++){const ag=(t*.4+j/4)%1;c.globalAlpha=.6*(1-ag);ci('#fff',hx+W*.09+ag*W*.03,gy-H*.33-ag*H*.1,W*.012+ag*W*.012);c.globalAlpha=1}
-  c.strokeStyle='#6b3e1e';c.lineWidth=1.5;[hx+W*.07,hx-W*.12].forEach(wx=>{c.beginPath();c.moveTo(wx,gy-H*.13);c.lineTo(wx+W*.05,gy-H*.13);c.moveTo(wx+W*.025,gy-H*.13);c.lineTo(wx+W*.025,gy-H*.08);c.moveTo(wx,gy-H*.105);c.lineTo(wx+W*.05,gy-H*.105);c.stroke()});ci('#ffd24a',hx-W*.01,gy-H*.05,W*.004);
-  tree(W*.14,H*.3,sw,'#7a4b25','#2e8b4a','#3aa35a')}
+  sky('#9bdcff','#eaf8ff');ci('#ffd24a',W*.86,H*.1,W*.06);cloud(drift(.02,W*.3),H*.12,W*.05,'#fff',.95);cloud(drift(.015,W*.7),H*.09,W*.04,'#fff',.9);
+  ci('#6fab52',W*.15,gy+H*.09,H*.2);ci('#5a9e42',W*.9,gy+H*.1,H*.18);gnd('#7cba52');fl('#8a5a36',0,gy,W,H*.012);
+  const fgx=W*.08,fgy=gy-H*.33;fl('#9aa0a6',fgx,fgy,W*.006,gy-fgy);fl('#006a4e',fgx+W*.006,fgy,W*.08,W*.05);ci('#f42a41',fgx+W*.046,fgy+W*.025,W*.014);
+  const hx=W*.62,hw=W*.3;fl('#8b5a2b',hx+W*.07,gy-H*.3,W*.028,H*.07);
+  fl('#e8c99a',hx-hw/2,gy-H*.16,hw,H*.16,W*.008);tri('#b5651d',hx-hw/2-W*.028,gy-H*.16,hx,gy-H*.28,hx+hw/2+W*.028,gy-H*.16);
+  fl('#6b3e1e',hx-W*.028,gy-H*.095,W*.056,H*.095);fl('#bfe3f5',hx+W*.065,gy-H*.12,W*.046,H*.046);fl('#bfe3f5',hx-W*.11,gy-H*.12,W*.046,H*.046);
+  c.strokeStyle='#6b3e1e';c.lineWidth=1.5;[hx+W*.065,hx-W*.11].forEach(wx=>{c.beginPath();c.moveTo(wx,gy-H*.12);c.lineTo(wx+W*.046,gy-H*.12);c.moveTo(wx+W*.023,gy-H*.12);c.lineTo(wx+W*.023,gy-H*.075);c.moveTo(wx,gy-H*.0975);c.lineTo(wx+W*.046,gy-H*.0975);c.stroke()});
+  c.strokeStyle='#8a5a36';c.lineWidth=H*.01;const fby=gy+H*.03;for(let j=0;j<=16;j++){const px=W*j/16;c.beginPath();c.moveTo(px,fby-H*.05);c.lineTo(px,fby+H*.015);c.stroke()}
+  c.lineWidth=H*.006;c.beginPath();c.moveTo(0,fby-H*.035);c.lineTo(W,fby-H*.035);c.moveTo(0,fby-H*.012);c.lineTo(W,fby-H*.012);c.stroke();
+  tree(W*.13,H*.3,sw,'#7a4b25','#2e8b4a','#3aa35a');tree(W*.89,H*.25,sw,'#7a4b25','#2e8b4a','#3aa35a');
+  [[W*.13,H*.3],[W*.89,H*.25]].forEach(([tx,th])=>{for(let j=0;j<6;j++){const ag=j/6*6.2832;ci(['#ff8fb1','#ffd24a','#fff'][j%3],tx+Math.cos(ag)*th*.3,gy-th*.6+Math.sin(ag)*th*.2,W*.009)}});
+  for(let j=0;j<12;j++)ci(['#ff8fb1','#ffd24a','#fff'][j%3],W*(.03+j*.08),gy+H*(.04+(j%2)*.035),W*.008)}
  else if(k==='mosque'){
   sky('#a8dcf5','#f4fbff');ci('#ffd24a',W*.86,H*.1,W*.05);cloud(drift(.015,W*.2),H*.1,W*.05,'#fff',.95);
   gnd('#d8d2c2');fl('#c8c0ac',0,gy,W,H*.012);
@@ -10594,5 +10765,27 @@ window.rmCapY=function(sc,W,H,sz,tw,lt){
  const br=(typeof data!=='undefined'&&data&&data.brand);
  for(const y of [.9,.935,.865,br?.2:.12,br?.26:.18]){const yy=cl(y);if(!hit(yy)){sc._capY=yy;return yy}}
  sc._capY=cl(.9);return sc._capY};
+</script>
+<script>
+/* ===== প্রম্পটে নতুন চরিত্রের নিয়ম ===== */
+(function(){
+const RULE=`
+
+[চরিত্রের নিয়ম — অবশ্যই মানবে]
+১. প্রতিটা মানুষ চরিত্রের ("type":"char") সাথে "cast" দেবে, নিচের তালিকার id থেকে। উদাহরণ: {"type":"char","cast":"dadu","name":"করিম দাদু","action":"walk"}
+২. একই মানুষ সব scene-এ একই "cast" পাবে, আলাদা মানুষ আলাদা "cast"। গল্পের বয়স ও নারী-পুরুষ মিলিয়ে বাছবে।
+৩. "action" হিসেবে idle, walk, run, wave, talk, dance, jump ব্যবহার করবে। অন্য action-এ পুরোনো চেহারা আসে, তাই গল্পে খুব দরকার না হলে দেবে না।
+৪. নতুন চরিত্রের পোশাক নির্দিষ্ট: shirt/pants রং দিলে বদলায় না, "hold" দেখায় না।
+cast তালিকা:
+`+[['বয়স্ক পুরুষ','dadu chashmaDadu boyoshko mehediDadu hujur'],['বয়স্ক নারী','dadi nani badamiNani'],['পুরুষ','torun jubok daribhai chacha matbor taak chele bhai'],['নারী','bou lalShari neelShari beguniShari bhabi chashmaApu apa neelApa sister kishori'],['ছোট ছেলে','tupiChele phoneChele'],['ছোট মেয়ে','beni clapMeye holudMeye']].map(([g,ids])=>g+': '+ids.split(' ').join(', ')).join('\n')+`
+(নামের অর্থ: bou=লাল বউ, apa=মেরুন হিজাব, hujur=চশমা-টুপি হুজুর, matbor=মাতবর)
+`;
+const put=t=>{if(typeof t!=='string'||t.includes('[চরিত্রের নিয়ম'))return t;const i=t.lastIndexOf('বিষয়:');return i>t.length-200&&i>=0?t.slice(0,i)+RULE+'\n'+t.slice(i):t+RULE};
+for(const n of ['rmPrompt','makePrompt']){const f=window[n];if(typeof f==='function')window[n]=function(){return put(f.apply(this,arguments))}}
+if(navigator.clipboard&&navigator.clipboard.writeText){const w=navigator.clipboard.writeText.bind(navigator.clipboard);navigator.clipboard.writeText=t=>w(/JSON নির্মাতা/.test(t)?put(t):t)}
+const box=()=>{const a=document.getElementById('pr');if(a&&a.value){const v=put(a.value);if(v!==a.value)a.value=v}};
+setInterval(box,700);
+document.addEventListener('click',box,true);
+})();
 </script>
 </body></html>
