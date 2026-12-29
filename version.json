@@ -1,7 +1,7 @@
 {
-  "version": "1.5.12",
-  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.5.12/rongin-motion-web-1.5.12.zip",
-  "checksum": "f4319a4dc7b7bf5a9d8e667f1582f4a5cdaa9f7c5cf48e9a086bbfbc5f64ce53",
-  "notes": "licence page top scroll fix",
+  "version": "1.5.13",
+  "url": "https://github.com/foysalahamad102-devAppQ/rongin-motion/releases/download/v1.5.13/rongin-motion-web-1.5.13.zip",
+  "checksum": "0a4aff79ca504cdcbef611fdefa1d46a466109667bf1609fc32d0550f1a36ada",
+  "notes": "new characters with licence page fix",
   "minNativeVersion": "1.0.0"
 }
